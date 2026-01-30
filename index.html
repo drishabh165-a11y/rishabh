@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Divasya – Ladu Gopal Poshak & Pooja Samagri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sparkle.css">
+
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4b1f3a, #7a3b5c);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #FFD700;
+      margin-bottom: 40px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #f2ccf3;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      margin: 0 8px;
+    }
+
+    .btn-divine {
+      background: #FFD700;
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn-divine:hover {
+      background: #4b204b;
+      border: 1px solid #FFD700;
+      color: #FFD700;
+    }
+
+    /* HERO */
+    .hero {
+      height: 90vh;
+      background: url("image/hero.jpg") center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      margin: 20px 0;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      color: #ffd000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+
+    /* CARDS */
+    .light-card {
+      background: #4e1b47;
+      border-radius: 18px;
+      padding: 30px;
+      height: 100%;
+      box-shadow: 0 0px 15px rgb(255, 196, 0);
+    }
+
+    .category-card img,
+    .product-card img {
+      width: 100%;
+      border-radius: 16px;
+    }
+
+  
+    
+    .pp{
+      margin-top: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .08);
+    }
+
+    .price {
+      color: rgb(255, 196, 0) !important;
+      font-weight: 700;
+    }
+
+    .product-card p {
+      color: rgb(255, 196, 0) !important;
+    }
+
+    .product-card h6 {
+      color: rgb(255, 196, 0) !important;
+    }
+
+    footer {
+      background: #fff;
+      padding: 50px 0;
+    }
+
+    /* HERO SLIDER */
+    .hero-slider {
+      position: relative;
+      height: 110vh;
+      overflow: hidden;
+    }
+
+    /* slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center bottom;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 0.2;
+    }
+
+    /* dark overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 1;
+    }
+
+    /* content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #ffd000;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 900px;
+      margin: auto;
+      text-shadow: 0 0 20px rgb(0, 174, 255);
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    /* FOOTER LOGO */
+    .footer-logo img {
+      max-width: 160px;
+      /* logo size control */
+      height: auto;
+    }
+
+    footer {
+      background: #f2ccf3;
+      border-top: 1px solid #eee;
+    }
+
+    /* =====================================
+   GLOBAL GOLDEN SPARKLE EFFECT
+   Divasya – Divine Luxury Effect
+===================================== */
+
+    .global-sparkle {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+          rgba(255, 215, 0, 1) 0%,
+          rgba(255, 215, 0, 0.75) 35%,
+          rgba(255, 215, 0, 0) 70%);
+      animation: sparkleAnim 1s ease-out forwards;
+      z-index: 999999;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.2) translateY(-15px);
+        opacity: 0;
+      }
+    }
+
+    /* WHY DEVOTEE SAY – GOLDEN TEXT */
+    .why-devotee .light-card h5,
+    .why-devotee .light-card p {
+      color: #FFD700;
+      /* Gold */
+    }
+
+    /* WHY DEVOTEES TRUST DIVASYA – GOLD TEXT FIX */
+    .section .light-card h5,
+    .section .light-card p {
+      color: #FFD700 !important;
+      /* Pure Golden */
+    }
+
+    .shop-category {
+      background: linear-gradient(135deg, #4b1f3a, #7a3b5c);
+    }
+
+    /* SHOP BY CATEGORY – TEXT COLOR */
+    .shop-category h5,
+    .shop-category h4 {
+      color: #FFD700;
+      /* Golden heading */
+    }
+
+    .shop-category p {
+      color: #fff3d1;
+      /* Soft light gold / off-white */
+    }
+
+    .shop-category img:hover {
+      box-shadow:
+        0 10px 25px rgba(255, 215, 0, 0.35),
+        0 0 40px rgba(255, 215, 0, 0.7);
+    }
+
+    /* OUR DIVINE JOURNEY – BACKGROUND */
+    .divine-journey {
+      background: linear-gradient(135deg, #4b1f3a, #7a3b5c);
+      padding: 100px 0;
+    }
+
+    .divine-journey h2 {
+      color: #ffd000;
+    }
+
+    .divine-journey p {
+      color: #ffe600;
+      line-height: 1.9;
+      font-size: 17px;
+    }
+
+    .testimonials h2 {
+      color: #FFD700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+    }
+
+    .testimonials p {
+      color: #ffc400;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+    }
+
+    .whatsapp-order {
+      background: linear-gradient(135deg, #4b1f3a, #7a3b5c);
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .whatsapp-order h2 {
+      color: #FFD700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+    }
+
+    .whatsapp-order p {
+      color: #ffe600;
+    }
+
+    .whatsapp-order .btn {
+      background: #faf600;
+      border: none;
+      font-weight: 600;
+    }
+
+    .whatsapp-order .btn:hover {
+      color: #6e1e5d !important;
+    }
+
+    .whatsapp-order .btn {
+      color: #4b1f3a !important;
+      /* dark royal purple */
+      font-weight: 600;
+    }
+
+    .divine-journey h5 {
+      color: #ffc400;
+      text-shadow: 0 0 10px gold;
+    }
+
+    .hero-content .btn-divine {
+      background: #6e1e5d;
+      color: gold;
+    }
+
+    /* ===== FEATURED PRODUCTS FIX ===== */
+
+    .products-row {
+      row-gap: 30px;
+      /* vertical gap */
+    }
+
+    .product-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0px 0px 20px gold;
+      border: 2px solid rgb(219, 188, 9);
+      background-color: #6E174C;
+    }
+
+    .product-card img {
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      /* square image – BEST for ecommerce */
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* image cut nahi hogi */
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        padding: 16px;
+      }
+
+      .product-img {
+        aspect-ratio: 4 / 5;
+        /* mobile pe thoda vertical look */
+      }
+    }
+
+
+    .product-card h6 {
+      min-height: 42px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .product-card p {
+      flex-grow: 1;
+      font-size: 14px;
+      color: white;
+    }
+
+    .product-card .price {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .scroll-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== HERO TEXT ANIMATION ===== */
+
+    .hero-animate {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+      animation: heroFadeUp 1s ease forwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.5s;
+    }
+
+    .delay-2 {
+      animation-delay: 1s;
+    }
+
+    .delay-3 {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* SHOP CATEGORY ANIMATION */
+    .shop-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .shop-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* LEFT CENTER RIGHT EFFECT */
+    .from-left {
+      transform: translateX(-40px);
+    }
+
+    .from-right {
+      transform: translateX(40px);
+    }
+
+    /* IMAGE HOVER */
+    .category-card img {
+      transition: transform 0.5s ease;
+    }
+
+    .category-card img:hover {
+      transform: scale(1.05);
+    }
+
+    /* FEATURED PRODUCT ANIMATION */
+    .product-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .product-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* delay for one-by-one effect */
+    .delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .delay-5 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-6 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-7 {
+      transition-delay: 0.3s;
+    }
+
+    .delay-8 {
+      transition-delay: 0.4s;
+    }
+
+    .delay-9 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-10 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-11 {
+      transition-delay: 0.3s;
+    }
+
+    .delay-12 {
+      transition-delay: 0.4s;
+    }
+
+    .delay-13 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-14 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-15 {
+      transition-delay: 0.3s;
+    }
+
+    .delay-16 {
+      transition-delay: 0.4s;
+    }
+
+    /* hover effect (already nice, thoda aur better) */
+    .product-card {
+      transition: all 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 0 30px gold;
+    }
+
+    /* DIVINE JOURNEY ANIMATION */
+    .divine-animate {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.8s ease;
+    }
+
+    .divine-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* heading special effect */
+    .divine-title {
+      transform: scale(0.9);
+    }
+
+    .divine-title.show {
+      transform: scale(1);
+    }
+
+    /* paragraph delay */
+    .delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .delay-5 {
+      transition-delay: 0.5s;
+    }
+
+    .delay-6 {
+      transition-delay: 0.6s;
+    }
+
+    .delay-7 {
+      transition-delay: 0.7s;
+    }
+
+    .delay-8 {
+      transition-delay: 0.8s;
+    }
+
+    .delay-8 {
+      transition-delay: 0.9s;
+    }
+
+    /* WHY DEVOTEES SAY ANIMATION */
+    .why-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.9s ease;
+    }
+
+    .why-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* heading effect */
+    .why-title {
+      transform: scale(0.9);
+    }
+
+    .why-title.show {
+      transform: scale(1);
+    }
+
+    /* stars glow */
+    .stars-glow {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.8s ease;
+    }
+
+    .stars-glow.show {
+      opacity: 1;
+      transform: scale(1);
+      text-shadow: 0 0 12px gold;
+    }
+
+    /* WHATSAPP ORDER ANIMATION */
+    .whatsapp-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .whatsapp-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* heading effect */
+    .whatsapp-title {
+      transform: scale(0.9);
+    }
+
+    .whatsapp-title.show {
+      transform: scale(1);
+    }
+
+    /* button pulse animation */
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0.6);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+      }
+
+      100% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0.6);
+      }
+    }
+
+    .whatsapp-btn {
+      animation: pulseGlow 2s infinite;
+    }
+
+    /* SCROLL ANIMATION */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .scroll-animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== OUR DIVINE TEAM ===== */
+    .divine-team {
+      background: linear-gradient(135deg, #4b1f3a, #7a3b5c);
+    }
+
+    .team-title {
+      color: #FFD700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    }
+
+    .team-card {
+      background: #4e1b47;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 40px gold;
+    }
+
+    .team-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid gold;
+    }
+
+    .team-card h5 {
+      color: #FFD700;
+      font-weight: 600;
+    }
+
+    .team-position {
+      color: #ffe8a3;
+      font-size: 14px;
+    }
+
+    /* CATEGORY IMAGE WRAPPER */
+    .category-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      /* perfect category ratio */
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    /* CATEGORY IMAGE */
+    .category-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* professional look */
+      object-position: center;
+      display: block;
+    }
+
+
+
+
+
+
+    /* CATEGORY CARD */
+    .category-card {
+      background: rgba(78, 27, 71, 0.65);
+      /* purple transparent */
+      border-radius: 18px;
+      padding: 20px;
+      height: 100%;
+    }
+
+    /* IMAGE WRAPPER */
+    .category-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      /* responsive ratio */
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    /* IMAGE */
+    .category-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* image CUT nahi hogi */
+      display: block;
+    }
+
+    /* MOBILE FIX */
+    @media (max-width: 576px) {
+      .category-card {
+        margin-bottom: 25px;
+
+      }
+
+      .category-img {
+        aspect-ratio: 1 / 1;
+        /* mobile pe square look */
+      }
+    }
+
+
+    @media (max-width: 767px) {
+      .cc {
+        margin-top: 30px;
+      }
+
+    }
+
+
+    @media (max-width: 576px) {
+      .hero-content {
+        justify-content: center;
+        padding: 0 16px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.9rem;
+        line-height: 1.3;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 18px;
+      }
+
+      .hero-content .btn {
+        padding: 10px 22px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold"><img src="image/DivasyA Lotus (10).png" alt=""></a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#coll">Collections</a></li>
+          <li class="nav-item"><a class="nav-link" href="#journey">Our Journey</a></li>
+          <li class="nav-item"><a class="nav-link" href="#our">Our Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why">Why Divasya ?</a></li>
+          <li class="nav-item"><a class="nav-link" href="#con">Contact</a></li>
+          <li class="nav-item ms-3">
+            <a class="btn btn-divine btn-sm" href="#coll">🛒 Shop Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-slider">
+    <div class="slide active" style="background-image:url('image/scrooli/gopal\ 0.png')"></div>
+    <div class="slide" style="background-image:url('image/scrooli/radha\ krishna\ ji.png')"></div>
+    <div class="slide" style="background-image:url('image/scrooli/radha\ sc.png')"></div>
+    <div class="slide" style="background-image:url('image/scrooli/rkc.jpg')"></div>
+    <div class="slide" style="background-image:url('image/scrooli/rkk.png')"></div>
+    <div class="slide" style="background-image:url('image/scrooli/rkp.png')"></div>
+
+    <div class="hero-content text-center"></div>
+
+    <div class="hero-content text-center">
+      <h1 class="hero-animate delay-1">Divasya – Divine Store for Ladu Gopal</h1>
+      <p class="hero-animate delay-2">
+        Discover premium Ladu Gopal poshak, divine jewellery and authentic
+        pooja samagri crafted with devotion and purity.
+      </p>
+      <a class="btn btn-divine btn-lg btn btn-divine btn-lg hero-animate delay-3" href="#shop">Explore Divine
+        Collection</a>
+    </div>
+  </section>
+
+
+
+  <!-- WHY US -->
+  <section class="section">
+    <div class="container text-center">
+      <h2 class="section-title">Why Devotees Trust Divasya</h2>
+      <div class="row">
+        <div class="col-md-3 cc">
+          <div class="light-card">
+            <h5>Pure Bhakti & Devotion</h5>
+            <p>
+              Every product at Divasya is created with devotion and respect
+              towards Shri Krishna, keeping traditional values at heart.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3 cc">
+          <div class="light-card">
+            <h5>Authentic Pooja Samagri</h5>
+            <p>
+              We provide shuddh and authentic pooja essentials ensuring
+              spiritual purity during every ritual and festival.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3 cc">
+          <div class="light-card">
+            <h5>Pan India Delivery</h5>
+            <p>
+              We deliver safely across India so that devotion reaches
+              your doorstep without delay.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3 cc">
+          <div class="light-card">
+            <h5>Premium Quality</h5>
+            <p>
+              Each item is carefully checked for quality, finishing
+              and durability before delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- PRODUCTS -->
+  <section class="section">
+    <div class="container" id="coll">
+      <h2 class="section-title text-center product-animate">Featured Products</h2>
+      <div class="row products-row g-4">
+        <div class="col-md-3 animate delay-1">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/divasya gallerey/shivratri speical.jpg">
+            <h6 class="mt-3">Designer Ladu Gopal Poshak</h6>
+            <p>
+              Premium fabric poshak designed for comfort, beauty
+              and divine elegance.
+            </p>
+            <p class="price">₹799</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 product-animate delay-2">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/laddu gopal ji mukut.jpg">
+            <h6 class="mt-3">Mukut & Haar Set</h6>
+            <p>
+              Traditional jewellery set crafted to enhance the
+              divine appearance of Ladu Gopal.
+            </p>
+            <p class="price">₹499</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 product-animate delay-3">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/mata rani dress.jpg">
+            <h6 class="mt-3">mata rani dresses</h6>
+            <p>
+              lightly and beautyfull best quality dress for mata rani
+            </p>
+            <p class="price">₹299</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 product-animate delay-4">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/brij-raj-1.jpg">
+            <h6 class="mt-3">brij raj ittar </h6>
+            <p>
+              best qualitty fregnance perfume for your laddu gopal ji and for your home
+            </p>
+            <p class="price">₹199</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 product-animate delay-5">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/ganesh ji idol.jpg">
+            <h6 class="mt-3">Ganesh ji idol </h6>
+            <p>
+              Best Quality Ganesh ji s Idol in a marbel
+            </p>
+            <p class="price">₹890</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scroll-product-animate delay-6">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/mata rani idols.jpg">
+            <h6 class="mt-3">Mata Rani Idols</h6>
+            <p>
+              Best Quality Mata Rani Idols in a marbel
+            </p>
+            <p class="price">₹900</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scroll-product-animate delay-7">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/radha krishna idol.jpg">
+            <h6 class="mt-3">Radha Krishna Idols</h6>
+            <p>
+              Best Quality Radha Krishna Idols in a ashtdhaatu
+            </p>
+            <p class="price">₹980</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scroll-product-animate delay-8">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/shiv privaar idol.jpg">
+            <h6 class="mt-3">Shiv Privaar Idols</h6>
+            <p>
+              Best Quality Shiv Privaar Idols in a marble
+            </p>
+            <p class="price">₹600</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scroll-product-animate delay-9">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/krishna hairs.jpg">
+            <h6 class="mt-3">Ktrishna ji hairs simple and curl</h6>
+            <p>
+              Best Quality hairs for krishna ji
+            </p>
+            <p class="price">300</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scroll-product-animate delay-10">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/radha rani hair.jpg">
+            <h6 class="mt-3">Heavy and simple radha rani hairs </h6>
+            <p>
+              Best quality hairs for radha rani ji
+            </p>
+            <p class="price">₹600</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scroll-product-animate delay-11">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/divasya gallerey/chandrika.jpg">
+            <h6 class="mt-3">Heavy fully jarkan work Chardrika </h6>
+            <p>
+              Best quality heavy jarkan work chandrika for radha rani ji
+            </p>
+            <p class="price">₹1200</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scrollproduct-animate delay-12">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/divasya gallerey/laddu gopal jii.jpg">
+            <h6 class="mt-3">Beauty full and smili face laddu gopal ji </h6>
+            <p>
+              Divasya speical gopal ji in aashtdhaatu yellow shringaaar
+            </p>
+            <p class="price">₹800</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 product-animate delay-13">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/divasya gallerey/wrk.jpg">
+            <h6 class="mt-3">Winter speical dress for radha krishna </h6>
+            <p>
+              Wollen winter dress for radha krishna ji full hand work
+            </p>
+            <p class="price">₹1000</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scrollproduct-animate delay-14">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/pooja kalash.jpg">
+            <h6 class="mt-3">Pooja kalash </h6>
+            <p>
+              pooja kalash in ashtdhaatu best quality
+            </p>
+            <p class="price">₹650</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scrollproduct-animate delay-15">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/divasya gallerey/gallerey 01.jpg">
+            <h6 class="mt-3">Laddu gopal ji dress for wedding </h6>
+            <p>
+              best quality dress for laddu gopal ji
+            </p>
+            <p class="price">₹700</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-3 scrollproduct-animate delay-16">
+          <div class="product-card">
+            <img src="image/divasya scrooler images/attar.jpg">
+            <h6 class="mt-3">Best attar for laddu gopal ji </h6>
+            <p>
+              best quality attar for laddu gopal ji
+            </p>
+            <p class="price">₹350</p>
+            <button class="btn btn-divine w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="divine-journey section" id="journey">
+    <div class="container">
+      <h2 class="divine-animate section-title text-center">Our Divine Journey</h2>
+      <p class="divine-animate delay-1" style="text-align:justify;">
+        Divasya was founded with a simple belief – worship is not just
+        a ritual but a deep emotional connection with Shri Krishna.
+        Our goal is to serve devotees with products that reflect purity,
+        devotion and timeless tradition.
+        From poshak to pooja samagri, every product is thoughtfully curated
+        to maintain spiritual significance while meeting modern quality
+        standards.
+        Today, Divasya proudly serves devotees across India, becoming
+        a trusted name for those who seek devotion with elegance.
+        Divasya was born from a heartfelt devotion towards Shri Ladu Gopal.
+        What started as a small spiritual initiative has today grown into a
+        trusted divine destination for devotees across India. We believe that
+        worship is not just a daily ritual, but a deep emotional bond between
+        the devotee and the divine.
+        Our philosophy is rooted in purity, tradition and love. Every poshak,
+        ornament and pooja item offered at Divasya is thoughtfully designed to
+        maintain the spiritual essence while ensuring comfort, beauty and
+        quality. We follow traditional methods combined with modern craftsmanship
+        to deliver products that truly honor the divine.
+        Each Ladu Gopal poshak is crafted using premium fabrics, vibrant colors
+        and intricate detailing. Our jewellery and accessories are carefully
+        selected to enhance the divine appearance while maintaining durability
+        and comfort. Quality checks are performed at every stage to ensure that
+        only the best reaches your home.
+        We understand that pooja samagri plays a vital role in every devotee’s
+        spiritual journey. That is why our collection includes only authentic
+        and shuddh items, ensuring spiritual purity during daily pooja, special
+        festivals and auspicious occasions.
+        From Janmashtami and Radha Ashtami to daily seva, Divasya offers specially
+        curated collections that align with every spiritual moment. Our festive
+        ranges are designed to add divine elegance and joy to your celebrations,
+        making each occasion even more special.
+        Over the years, Divasya has built a strong bond with devotees by
+        delivering consistent quality, honest service and heartfelt devotion.
+        We are proud to be a part of countless households and temples where
+        our products contribute to moments of faith, peace and happiness.
+        Our vision is to continue spreading devotion and beauty through our
+        products while expanding our offerings to serve devotees worldwide.
+        With innovation guided by tradition, Divasya aims to become a global
+        name in divine and spiritual ecommerce.
+      </p>
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <h5>🌸 Rooted in Tradition</h5>
+          <p>Inspired by age-old devotional practices.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>🪔 Crafted with Care</h5>
+          <p>Each product reflects purity and devotion.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>🙏 Trusted by Devotees</h5>
+          <p>Serving faith with honesty and quality.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- OUR DIVINE TEAM -->
+  <section class="divine-team section scroll-animate" id="team">
+    <div class="container">
+      <h2 class="section-title text-center team-title scroll-animate">
+        Our Divine Team
+      </h2>
+
+      <div class="row g-4 mt-4">
+
+        <!-- Team Member 1 -->
+        <div class="col-md-4 col-sm-6 scroll-animate" id="our">
+          <div class="team-card text-center">
+            <img src="image/divasya scrooler images/me 01.jpg" alt="Founder">
+            <h5 class="mt-3">Rishabh</h5>
+            <p class="team-position">-Founder & Devotion Head-</p>
+          </div>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="col-md-4 col-sm-6 scroll-animate">
+          <div class="team-card text-center">
+            <img src="image/divasya scrooler images/poonam 01.jpg" alt="Designer">
+            <h5 class="mt-3">Poonam Sharma</h5>
+            <p class="team-position">-Creative Designer-</p>
+          </div>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="col-md-4 col-sm-6 scroll-animate">
+          <div class="team-card text-center">
+            <img src="image/divasya scrooler images/divasya gallerey/branches/balraj ai.png" alt="Support">
+            <h5 class="mt-3">Balraj Kaur</h5>
+            <p class="team-position">-Customer Support-</p>
+          </div>
+        </div>
+        <!-- Team Member 3 -->
+        <div class="col-md-4 col-sm-6 scroll-animate">
+          <div class="team-card text-center">
+            <img src="image/divasya scrooler images/attar specalist.jpg" alt="Support">
+            <h5 class="mt-3">Krishna</h5>
+            <p class="team-position">-Ittar specialist-</p>
+          </div>
+        </div>
+        <!-- Team Member 3 -->
+        <div class="col-md-4 col-sm-6 scroll-animate">
+          <div class="team-card text-center">
+            <img src="image/divasya scrooler images/divasya gallerey/branches/Arnav ai.png" alt="Support">
+            <h5 class="mt-3">Arnav</h5>
+            <p class="team-position">-Clothing specialist-</p>
+          </div>
+        </div>
+        <!-- Team Member 3 -->
+        <div class="col-md-4 col-sm-6 scroll-animate">
+          <div class="team-card text-center">
+            <img src="image/divasya scrooler images/vandna mam insta dp.jpg" alt="Support">
+            <h5 class="mt-3">Vandna Kashyap</h5>
+            <p class="team-position">-Main Lead-</p>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section" id="why">
+    <div class="container text-center">
+      <h2 class="section-title  why-animate why-title">What Devotees Say</h2>
+      <p clas="why-animate delay-1" style="text-align:justify;">
+        “Divasya products are beautiful and full of devotion. The poshak
+        quality exceeded my expectations and delivery was quick.”
+        Our devotees are our biggest strength. Their trust, love and continued
+        support inspire us to deliver devotion with quality every single day.
+        Here’s what our beloved devotees have to say about their experience
+        with Divasya.
+        “Divasya has truly changed the way I decorate my Ladu Gopal ji.
+        The poshak quality is premium, colors are vibrant and finishing is
+        beautiful. You can feel devotion in every detail.”
+        “I ordered a complete pooja samagri set and was extremely satisfied.
+        Everything was neatly packed and delivered on time. The purity and
+        authenticity of the items made my pooja experience more peaceful.”
+        “The jewellery and mukut set I purchased from Divasya looked absolutely
+        divine on my Ladu Gopal ji. The craftsmanship and detailing exceeded
+        my expectations. Highly recommended for every devotee.”
+        “I was searching for premium quality poshak for Janmashtami and Divasya
+        delivered exactly what I wanted. The festive collection was elegant,
+        comfortable and truly devotional.”
+        “Divasya is not just a store, it feels like a spiritual companion.
+        Every product reflects care, tradition and devotion. Customer support
+        was very helpful and polite.”
+        “I have ordered multiple times from Divasya and every experience has
+        been wonderful. From daily poshak to special pooja items, the quality
+        has always been consistent and trustworthy.”
+        We feel blessed to be a part of so many devotional journeys. Every
+        review motivates us to continue serving faith with honesty, quality
+        and devotion.
+      </p>
+      <div class="mb-2 stars-glow why-animate delay-2">⭐⭐⭐⭐⭐</div>
+      <p class="why-animate delay-3"><strong>— Divasya —</strong></p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="whatsapp-order section whatsapp-animate">
+    <div class="container">
+      <h2 class="whatsapp-animate section-title">Order Easily via WhatsApp</h2>
+      <p class="whatsapp-animate delay-1">
+        Share product details on WhatsApp and our team will assist you
+        personally for a smooth and satisfying shopping experience.
+      </p>
+      <a href="tel:9518675446" class="btn btn-success btn-lg whatsapp-animate delay-2">📞 Order Now</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center" id="con">
+
+      <!-- FOOTER LOGO -->
+      <div class="footer-logo mb-3">
+        <img src="image/DivasyA Lotus (10).png" alt="Divasya Logo">
+      </div>
+
+      <p>
+        Divasya is your trusted destination for Ladu Gopal poshak,
+        divine jewellery and authentic pooja samagri.
+      </p>
+
+      <p>📞 +91 XXXXXXXX | © 2026 Divasya</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    setInterval(() => {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }, 4000); // 4 seconds
+  </script>
+  <script>
+
+    let sparkleThrottle = false;
+
+    document.addEventListener("mousemove", function (e) {
+      if (sparkleThrottle) return;
+      sparkleThrottle = true;
+
+      const sparkle = document.createElement("span");
+      sparkle.className = "global-sparkle";
+
+      sparkle.style.left = e.clientX + "px";
+      sparkle.style.top = e.clientY + "px";
+
+      document.body.appendChild(sparkle);
+
+      setTimeout(() => {
+        sparkle.remove();
+      }, 1000);
+
+      setTimeout(() => {
+        sparkleThrottle = false;
+      }, 60); // sparkle density control
+    });
+
+  </script>
+  <script src="sparkle.js"></script>
+  <script>
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".scroll-animate").forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+  <script>
+    document.querySelectorAll(".shop-animate").forEach(el => {
+      observer.observe(el);
+    });
+    document.querySelectorAll(".product-animate").forEach(el => {
+      observer.observe(el);
+    });
+
+  </script>
+
+  <script>
+    document.querySelectorAll(".divine-animate").forEach(el => {
+      observer.observe(el);
+    });
+    document.querySelectorAll(".why-animate, .stars-glow").forEach(el => {
+      observer.observe(el);
+    });
+
+  </script>
+  <script>
+    document.querySelectorAll(".whatsapp-animate").forEach(el => {
+      observer.observe(el);
+    });
+
+  </script>
+
+</body>
+
+</html>
